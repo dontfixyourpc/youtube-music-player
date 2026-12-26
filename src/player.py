@@ -1,7 +1,10 @@
 '''
     Project: Youtube Music Player
+    Description:
+        Player class gives the functions of the Music Player
     Author: dontfixyourpc
     Version: 0.1
+    Date: 26/12/2026
 '''
 from yt_dlp_ejs import yt
 from  ytmusicapi import YTMusic
