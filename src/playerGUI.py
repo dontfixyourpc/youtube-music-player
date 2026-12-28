@@ -12,41 +12,33 @@ import sys, os
 #from PySide6.QtWidgets import QMainWindow, QApplication
 from PySide6.QtWidgets import (
     QApplication,
-    QCheckBox,
-    QComboBox,
-    QDateEdit,
-    QDateTimeEdit,
-    QDial,
-    QDoubleSpinBox,
-    QFontComboBox,
-    QLabel,
-    QLCDNumber,
-    QLineEdit,
     QMainWindow,
-    QProgressBar,
-    QPushButton,
-    QRadioButton,
-    QSlider,
-    QSpinBox,
-    QTimeEdit,
     QVBoxLayout,
     QWidget,
+    QLineEdit
 )
+
 
 class PlayerGUI(QMainWindow):
 
     def __init__(self):
         #self.player = Player.Player()
+        super().__init__()
         os.environ['QT_IM_MODULE'] = 'compose'
         self.app = QApplication(sys.argv)
         self.window = QMainWindow()
         self.window.setWindowTitle("Youtube Music Player")
         self.window.resize(800, 600)
 
+        self.searchbar = QLineEdit(placeholderText="Search...")
+        self.container = QWidget()
+        self.layout = QVBoxLayout()
+        self.layout.addWidget(self.searchbar)
+        self.container.setLayout(self.layout)
+        self.setCentralWidget(self.container)
+
     def displayWindow(self):
         self.window.show()
     # This method builds the GUI for the music player
-    def buildWindow(self):
-        return 0;
 
 
