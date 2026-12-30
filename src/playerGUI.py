@@ -9,16 +9,18 @@ Project: Youtube Music Player
 
 import sys, os
 
-from PySide6.QtGui import QIcon
+from mpv import MPV
+
+from src import player as MusicPlayer
 from PySide6.QtUiTools import QUiLoader
-#import player as Player
-#from PySide6.QtWidgets import QMainWindow, QApplication
 from PySide6.QtWidgets import (
     QApplication,
-    QMainWindow,
-    QVBoxLayout,
-    QWidget,
-    QLineEdit, QSpacerItem, QSizePolicy,
+    QMainWindow, QTextBrowser,
+)
+from PySide6 import uic
+from PySide6.QtCore import (
+    QCoreApplication,
+    QFile, QIODevice
 )
 
 
@@ -27,6 +29,7 @@ class PlayerGUI(QMainWindow):
         os.environ['QT_IM_MODULE'] = 'compose'
 
 
+    # Loading the ui file over QUiLoader
     def loadUi(self, uiFile):
         loader = QUiLoader()
         app = QApplication(sys.argv)
@@ -34,10 +37,17 @@ class PlayerGUI(QMainWindow):
         window.show()
         app.exec_()
 
+    def getSearchValue(self, uiFile):
+        file = QFile(uiFile)
+        file.open(QFile.ReadOnly)
+        window = self.loadUi(self, uiFile)
+        file.close()
+        searchValue = window.findChild(QTextBrowser,"searchBar").text()
+        # Note: Build in a check, if the value is not null
+        return searchValue
 
-
-
-
-    # This method builds the GUI for the music player
-
+    def playMusic(self):
+        musicPlayer = MusicPlayer() # stopped right here
+        url = musicPlayer.getUrl(self.getSearchValue())
+        musicPlayer.playMusic()
 
