@@ -8,6 +8,9 @@ Project: Youtube Music Player
 '''
 
 import sys, os
+
+from PySide6.QtGui import QIcon
+from PySide6.QtUiTools import QUiLoader
 #import player as Player
 #from PySide6.QtWidgets import QMainWindow, QApplication
 from PySide6.QtWidgets import (
@@ -15,30 +18,32 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QVBoxLayout,
     QWidget,
-    QLineEdit
+    QLineEdit, QSpacerItem, QSizePolicy,
 )
 
 
 class PlayerGUI(QMainWindow):
-
     def __init__(self):
-        #self.player = Player.Player()
-        super().__init__()
         os.environ['QT_IM_MODULE'] = 'compose'
         self.app = QApplication(sys.argv)
         self.window = QMainWindow()
         self.window.setWindowTitle("Youtube Music Player")
+        self.window.setWindowIcon(QIcon(os.path.abspath('../assets/icon.png')))
         self.window.resize(800, 600)
 
-        self.searchbar = QLineEdit(placeholderText="Search...")
-        self.container = QWidget()
-        self.layout = QVBoxLayout()
-        self.layout.addWidget(self.searchbar)
-        self.container.setLayout(self.layout)
-        self.setCentralWidget(self.container)
+        container = QWidget()
+        layout = QVBoxLayout()
+        container.setLayout(layout)
+        searchbar = QLineEdit(placeholderText="Search...")
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(20)
+        layout.addWidget(searchbar)
+        self.window.setCentralWidget(container)
 
-    def displayWindow(self):
-        self.window.show()
+
+
+
+
     # This method builds the GUI for the music player
 
 
