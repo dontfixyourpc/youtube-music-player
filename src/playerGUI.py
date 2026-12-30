@@ -25,20 +25,14 @@ from PySide6.QtWidgets import (
 class PlayerGUI(QMainWindow):
     def __init__(self):
         os.environ['QT_IM_MODULE'] = 'compose'
-        self.app = QApplication(sys.argv)
-        self.window = QMainWindow()
-        self.window.setWindowTitle("Youtube Music Player")
-        self.window.setWindowIcon(QIcon(os.path.abspath('../assets/icon.png')))
-        self.window.resize(800, 600)
 
-        container = QWidget()
-        layout = QVBoxLayout()
-        container.setLayout(layout)
-        searchbar = QLineEdit(placeholderText="Search...")
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(20)
-        layout.addWidget(searchbar)
-        self.window.setCentralWidget(container)
+
+    def loadUi(self, uiFile):
+        loader = QUiLoader()
+        app = QApplication(sys.argv)
+        window = loader.load(uiFile, None)
+        window.show()
+        app.exec_()
 
 
 
